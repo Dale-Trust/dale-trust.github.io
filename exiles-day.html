@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exiles Day | Dale Supporters Trust</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--royal:#0057A7;--bright:#1173D4;--navy:#0E1F3D;--ink:#10203A;--body:#46536B;--wash:#F2F5F9;--line:#DCE3EC;--green:#1E8E5A;--gold:#E8B84B;--red:#C0392B}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Montserrat',system-ui,sans-serif;color:var(--body);font-size:15.5px;line-height:1.65;background:var(--wash)}
+  h1,h2,h3{font-family:'Oswald';text-transform:uppercase;color:var(--ink);line-height:1.15}
+  a{color:var(--royal)}
+  .hero{background:linear-gradient(120deg,var(--navy),#16305C 58%,#00417E);color:#fff;padding:42px 24px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;top:0;bottom:0;right:-12%;width:42%;background:var(--royal);transform:skewX(-14deg);opacity:.35}
+  .wrap{max-width:820px;margin:0 auto;padding:0 24px}
+  .hero .wrap{position:relative}
+  .kicker{font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8FC1FF;margin-bottom:8px}
+  .hero h1{color:#fff;font-size:clamp(30px,5vw,46px)}
+  .hero p{color:#C7D6EC;max-width:60ch;margin-top:10px}
+  .back{display:inline-block;margin-top:12px;font:600 13px 'Oswald';text-transform:uppercase;letter-spacing:.07em;color:#8FC1FF;text-decoration:none}
+  main{padding:30px 0 50px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px;box-shadow:0 6px 18px rgba(4,30,66,.05)}
+  .panel h2{font-size:21px;margin-bottom:6px}
+  .when{font-size:14px;color:#7A8AA5}
+  .pill{display:inline-block;background:#EAF7F0;color:#14653F;font-size:13px;font-weight:700;padding:5px 13px;border-radius:100px;margin-top:8px}
+  .pill.low{background:#FFF3E4;color:#8A4B00}.pill.none{background:#FBE9E7;color:#9B2B20}
+  .article p{margin-top:14px}
+  table.prices{width:100%;border-collapse:collapse;margin-top:6px}
+  table.prices td{padding:9px 0;border-bottom:1px solid var(--line)}
+  table.prices td:last-child{text-align:right;font-family:'Oswald';font-size:20px;color:var(--ink)}
+  label{display:block;font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin:12px 0 4px}
+  input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);background:#fff}
+  textarea{min-height:70px;resize:vertical}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .att{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 92px;gap:10px;align-items:start;margin-top:8px}
+  @media(max-width:560px){.row2,.att{grid-template-columns:1fr}}
+  button{background:var(--royal);color:#fff;border:0;border-radius:10px;padding:13px 26px;font:600 14px 'Oswald';text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+  button:hover{background:var(--bright)}
+  button.green{background:var(--green);width:100%}
+  button.ghost{background:#fff;color:var(--body);border:1.5px solid var(--line)}
+  button.sm{padding:8px 14px;font-size:12px}
+  button:disabled{background:#9FB4CC;cursor:not-allowed}
+  .total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);margin-top:16px;padding-top:12px;font-family:'Oswald';text-transform:uppercase;color:var(--ink)}
+  .total b{font-size:30px}
+  .msg{font-size:14px;font-weight:600;margin-top:10px}
+  .hint{font-size:13px;color:#7A8AA5;margin-top:6px}
+  .note{background:var(--wash);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:0 12px 12px 0;padding:14px 18px;font-size:14px;margin-top:16px}
+  .ok{background:#EAF7F0;border:1px solid #BFE5D0;border-left:5px solid var(--green);border-radius:0 12px 12px 0;padding:14px 18px;margin-bottom:18px;color:#14653F}
+  .bk{border:1px solid var(--line);border-left:5px solid var(--royal);border-radius:10px;padding:14px 16px;margin-top:10px}
+  .bk.paid{border-left-color:var(--green)}
+  .bk.wait{border-left-color:var(--gold)}
+  .bk b.ref{font-family:'Oswald';letter-spacing:.04em;color:var(--ink)}
+  .bk .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  footer{background:var(--navy);color:#8CA2C4;font-size:12.5px;text-align:center;padding:22px}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <div class="kicker">Members area &middot; Exile members</div>
+  <h1>Exiles Day</h1>
+  <p>Our annual day for Exile members at the Crown Oil Arena.</p>
+  <a class="back" href="members.html">&larr; My membership</a>
+</div></div>
+
+<main><div class="wrap">
+  <div id="loading" class="panel">Loading&hellip;</div>
+
+  <div id="signin" class="panel hide">
+    <h2>Sign in to see Exiles Day</h2>
+    <p>Exiles Day is for Exile members, so we need to know it is you. Enter the email address you joined with and we will send you a sign-in link. There is no password.</p>
+    <label for="email">Your email address</label>
+    <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+    <div style="margin-top:12px"><button onclick="sendLink()">Email me a sign-in link</button></div>
+    <p class="msg" id="simsg"></p>
+  </div>
+
+  <div id="notyou" class="panel hide"></div>
+
+  <div id="paidBanner"></div>
+
+  <div id="events"></div>
+</div></main>
+<footer>Dale Trust is the trading name of Rochdale Supporters Club Limited, a registered society (29690R).</footer>
+
+<script>
+const EP='https://join.daletrust.uk';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const money=n=>'£'+Number(n||0).toFixed(2);
+const dfmt=d=>new Date(String(d).slice(0,10)+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+let sess=null; try{sess=localStorage.getItem('dt_member');}catch(e){}
+const H=()=>({'Content-Type':'application/json','Authorization':'Bearer '+sess});
+let data=null;
+
+function show(which){
+  $('loading').classList.toggle('hide',which!=='loading');
+  $('signin').classList.toggle('hide',which!=='signin');
+  $('notyou').classList.toggle('hide',which!=='notyou');
+}
+
+async function load(){
+  if(!sess){show('signin');return;}
+  let d;
+  try{ d=await (await fetch(EP+'/event/open',{headers:H()})).json(); }
+  catch(e){ $('loading').textContent='We could not reach the Trust just now. Please refresh in a moment.'; return; }
+  if(!d.ok||!d.signed_in){ try{localStorage.removeItem('dt_member');}catch(e){} sess=null; show('signin'); return; }
+  data=d;
+  if(!d.events.length){
+    const why={
+      not_exile:'<p>Exiles Day is for current <b>Exile</b> members. The membership on this email address is a different type, so it is not open to you.</p><p style="margin-top:10px">If you now live away from the Rochdale area and would like to be an Exile member, email <a href="mailto:membership@daletrust.uk">membership@daletrust.uk</a>.</p>',
+      lapsed:'<p>Exiles Day is for current <b>Exile</b> members. Your membership is for an earlier season, so you will need to renew it first. You can do that in <a href="members.html">your member area</a>.</p>',
+      not_member:'<p>Exiles Day is for current <b>Exile</b> members. We do not have a paid-up membership on this email address for this season.</p><p style="margin-top:10px">You can check or renew in <a href="members.html">your member area</a>, or write to <a href="mailto:membership@daletrust.uk">membership@daletrust.uk</a>.</p>'
+    };
+    $('notyou').innerHTML='<h2>Exiles Day is for Exile members</h2>'+(why[d.reason]||'<p>There is nothing open for booking for you at the moment. Keep an eye on this page and on <a href="members.html">your member area</a>.</p>')+
+      '<p class="hint" style="margin-top:12px"><a href="#" onclick="signOut();return false">Sign in with a different email address</a></p>';
+    show('notyou'); $('events').innerHTML=''; return;
+  }
+  show('none');
+  draw();
+}
+function signOut(){ try{localStorage.removeItem('dt_member');}catch(e){} location.reload(); }
+
+async function sendLink(){
+  const email=$('email').value.trim(), msg=$('simsg');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.innerHTML='<span style="color:var(--red)">Please enter your email address.</span>';return;}
+  msg.textContent='One moment…';
+  try{
+    await fetch(EP+'/member/request',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,next:'exiles-day.html'})});
+    msg.innerHTML='<span style="color:var(--green)">Check your email.</span> If we hold that address for a member, a sign-in link is on its way. Tap the button in it and you will come straight back here. Nothing in your inbox? Look in junk, or try the email you joined with.';
+  }catch(e){msg.innerHTML='<span style="color:var(--red)">Could not send just now. Please try again.</span>';}
+}
+
+function bookingsHtml(ev){
+  const mine=data.mine.filter(b=>b.event_id===ev.id);
+  if(!mine.length) return '';
+  return '<div class="panel"><h2>Your bookings</h2>'+mine.map(b=>{
+    const people=b.attendees.map(a=>esc(a.name)+' &mdash; '+esc(a.label)+' ('+money(a.price)+')').join('<br>');
+    if(b.payment_status==='pending'){
+      return '<div class="bk wait"><b class="ref">'+esc(b.booking_ref)+'</b> &middot; <b>Waiting for payment</b><p style="margin-top:6px;font-size:14.5px">'+people+'<br><b>Total '+money(b.amount)+'</b></p>'+
+        '<p class="hint">'+(b.holding?'Your places are being held while you pay.':'The hold on these places has run out. Press Pay now and we will try to hold them again.')+'</p>'+
+        '<div class="btns"><button class="sm" onclick="payNow(\''+esc(b.booking_ref)+'\',this)">Pay now</button><button class="sm ghost" onclick="cancelBk(\''+esc(b.booking_ref)+'\')">Cancel this booking</button></div>'+
+        '<p class="msg" id="bm_'+esc(b.booking_ref)+'"></p></div>';
+    }
+    return '<div class="bk paid"><b class="ref">'+esc(b.booking_ref)+'</b> &middot; <b style="color:var(--green)">Confirmed and paid</b><p style="margin-top:6px;font-size:14.5px">'+people+'<br><b>Paid '+money(b.amount)+'</b></p>'+
+      (b.dietary?'<p class="hint">Dietary / access note: '+esc(b.dietary)+'</p>':'')+
+      '<p class="hint">To change or cancel a paid booking, email <a href="mailto:membership@daletrust.uk">membership@daletrust.uk</a> and quote '+esc(b.booking_ref)+'.</p></div>';
+  }).join('')+'</div>';
+}
+
+function draw(){
+  $('events').innerHTML=data.events.map(ev=>{
+    const cls=ev.remaining===0?'none':(ev.remaining<=8?'low':'');
+    const left=ev.remaining===0?'Fully booked':(ev.remaining===1?'1 place left':ev.remaining+' places left')+' of '+ev.places;
+    const paras=String(ev.body||'').split(/\n\s*\n/).map(p=>'<p>'+esc(p.trim())+'</p>').join('');
+    const prices='<table class="prices">'+ev.prices.map(p=>'<tr><td>'+esc(p.label)+'</td><td>'+money(p.price)+'</td></tr>').join('')+'</table>';
+    const openNow=ev.window==='open'&&ev.remaining>0;
+    const live=data.mine.some(b=>b.event_id===ev.id&&b.payment_status==='pending'&&b.holding);
+    return '<div class="panel article"><h2>'+esc(ev.title)+'</h2>'+
+      '<div class="when">'+dfmt(ev.event_date)+(ev.venue?' &middot; '+esc(ev.venue):'')+'</div>'+
+      '<span class="pill '+cls+'">'+left+'</span>'+paras+'</div>'+
+      '<div class="panel"><h2>Prices</h2>'+prices+
+        '<p class="hint">Season Card prices are for season card holders. Please bring your card on the day in case you are asked to show it. Prices are per person.</p></div>'+
+      bookingsHtml(ev)+
+      (ev.window==='not_yet'?'<div class="panel"><h2>Booking opens soon</h2><p>Booking has not opened yet. Come back to this page when it does.</p></div>':
+       ev.window==='closed'?'<div class="panel"><h2>Booking has closed</h2><p>Online booking for this event has closed. If you think you should still be able to book, email <a href="mailto:membership@daletrust.uk">membership@daletrust.uk</a>.</p></div>':
+       ev.remaining===0?'<div class="panel"><h2>Fully booked</h2><p>All '+ev.places+' places have gone. If somebody cancels, places will be released on this page, so it is worth looking again. You can also email <a href="mailto:membership@daletrust.uk">membership@daletrust.uk</a>.</p></div>':
+       live?'<div class="panel"><h2>Finish your booking</h2><p>You have a booking waiting for payment (above). Please pay for it, or cancel it, before making another.</p></div>':
+       formHtml(ev));
+  }).join('');
+  for(const ev of data.events) if($('att_'+ev.id)) initForm(ev);
+}
+
+function catOptions(ev){ return ev.prices.map(p=>'<option value="'+esc(p.key)+'">'+esc(p.label)+' &mdash; '+money(p.price)+'</option>').join(''); }
+function formHtml(ev){
+  return '<div class="panel" id="form_'+ev.id+'"><h2>Book your places</h2>'+
+    '<p>You can book up to <b>'+ev.max_per_booking+'</b> places in one go. Add everyone who is coming, and choose the right price for each person.</p>'+
+    '<div class="row2"><div><label>Your name</label><input id="bn_'+ev.id+'" value="'+esc(data.you.name)+'"></div>'+
+    '<div><label>Mobile number</label><input id="bp_'+ev.id+'" value="'+esc(data.you.mobile)+'" autocomplete="tel"></div></div>'+
+    '<label style="margin-top:18px">Who is coming?</label><div id="att_'+ev.id+'"></div>'+
+    '<div style="margin-top:10px"><button class="sm ghost" id="add_'+ev.id+'" onclick="addAtt('+ev.id+')">+ Add another person</button></div>'+
+    '<label>Dietary requirements or access needs (optional)</label>'+
+    '<textarea id="bd_'+ev.id+'" maxlength="500" placeholder="For example: one vegetarian, one gluten free, wheelchair user"></textarea>'+
+    '<p class="hint">We use this only to plan the buffet and the day, and keep it only as long as we need it for that.</p>'+
+    '<div class="total"><span>Total</span><b id="tot_'+ev.id+'">£0.00</b></div>'+
+    '<div style="margin-top:16px"><button class="green" id="go_'+ev.id+'" onclick="book('+ev.id+')">Book and pay &rarr;</button></div>'+
+    '<p class="msg" id="msg_'+ev.id+'"></p>'+
+    '<div class="note">Your places are held for <b>60 minutes</b> while you pay by card, Apple Pay or Google Pay through SumUp. They are confirmed when the payment goes through, and we will email you.</div></div>';
+}
+const rows={};
+function initForm(ev){ rows[ev.id]=0; addAtt(ev.id,true); }
+function addAtt(id,first){
+  const ev=data.events.find(e=>e.id===id); const box=$('att_'+id);
+  const n=box.children.length; if(n>=ev.max_per_booking) return;
+  const i=rows[id]++;
+  const div=document.createElement('div'); div.className='att'; div.id='ar_'+id+'_'+i;
+  div.innerHTML='<div><input id="an_'+id+'_'+i+'" placeholder="Full name" value="'+(first?esc(data.you.name):'')+'"></div>'+
+    '<div><select id="ac_'+id+'_'+i+'" onchange="recalc('+id+')">'+catOptions(ev)+'</select></div>'+
+    '<div>'+(first?'':'<button class="sm ghost" onclick="rmAtt('+id+','+i+')">Remove</button>')+'</div>';
+  box.appendChild(div); recalc(id);
+}
+function rmAtt(id,i){ const r=$('ar_'+id+'_'+i); if(r) r.remove(); recalc(id); }
+function recalc(id){
+  const ev=data.events.find(e=>e.id===id); let t=0; let n=0;
+  $('att_'+id).querySelectorAll('select').forEach(s=>{ const p=ev.prices.find(x=>x.key===s.value); if(p) t+=Number(p.price); n++; });
+  $('tot_'+id).textContent=money(t);
+  const add=$('add_'+id); if(add) add.style.display=n>=ev.max_per_booking?'none':'inline-block';
+  const left=ev.remaining; if(n>left){ $('msg_'+id).innerHTML='<span style="color:var(--red)">Only '+left+' place'+(left===1?'':'s')+' left, so please remove '+(n-left)+' '+(n-left===1?'person':'people')+'.</span>'; }
+  else if($('msg_'+id) && /places? left/.test($('msg_'+id).textContent)) $('msg_'+id).textContent='';
+}
+
+async function book(id){
+  const ev=data.events.find(e=>e.id===id); const msg=$('msg_'+id), btn=$('go_'+id);
+  const mobile=$('bp_'+id).value.trim(), name=$('bn_'+id).value.trim();
+  const attendees=[];
+  let bad=false;
+  $('att_'+id).querySelectorAll('.att').forEach(r=>{
+    const nm=r.querySelector('input').value.trim(), cat=r.querySelector('select').value;
+    if(!nm) bad=true; attendees.push({name:nm,category:cat});
+  });
+  if(!name||!mobile){msg.innerHTML='<span style="color:var(--red)">We need your name and a mobile number.</span>';return;}
+  if(bad||!attendees.length){msg.innerHTML='<span style="color:var(--red)">Please give a name for everyone who is coming.</span>';return;}
+  btn.disabled=true; msg.textContent='One moment…';
+  try{
+    const r=await fetch(EP+'/event/book',{method:'POST',headers:H(),body:JSON.stringify({event_id:id,name,mobile,attendees,dietary:$('bd_'+id).value.trim()})});
+    const d=await r.json();
+    if(!d.ok){ btn.disabled=false; msg.innerHTML='<span style="color:var(--red)">'+esc(d.error)+'</span>'; if(d.full||d.remaining!==undefined||d.waiting){ setTimeout(load,2500); } return; }
+    msg.innerHTML='<span style="color:var(--green)">Places held.</span> Taking you to payment…';
+    window.location.href=d.pay_url;
+  }catch(e){ btn.disabled=false; msg.innerHTML='<span style="color:var(--red)">Could not book just now. Nothing has been taken. Please try again.</span>'; }
+}
+
+async function payNow(ref,btn){
+  const msg=$('bm_'+ref); btn.disabled=true; msg.textContent='One moment…';
+  try{
+    const d=await (await fetch(EP+'/event/pay',{method:'POST',headers:H(),body:JSON.stringify({booking_ref:ref})})).json();
+    if(!d.ok){ btn.disabled=false; msg.innerHTML='<span style="color:var(--red)">'+esc(d.error)+'</span>'; if(d.full) setTimeout(load,3000); return; }
+    if(d.already){ msg.innerHTML='<span style="color:var(--green)">That is already paid.</span>'; setTimeout(load,1200); return; }
+    window.location.href=d.pay_url;
+  }catch(e){ btn.disabled=false; msg.innerHTML='<span style="color:var(--red)">Could not reach the Trust. Please try again.</span>'; }
+}
+async function cancelBk(ref){
+  if(!confirm('Cancel this booking? The places will be released and nothing will be charged.')) return;
+  const msg=$('bm_'+ref);
+  try{
+    const d=await (await fetch(EP+'/event/cancel',{method:'POST',headers:H(),body:JSON.stringify({booking_ref:ref})})).json();
+    if(!d.ok){ msg.innerHTML='<span style="color:var(--red)">'+esc(d.error)+'</span>'; return; }
+    load();
+  }catch(e){ msg.innerHTML='<span style="color:var(--red)">Could not reach the Trust. Please try again.</span>'; }
+}
+
+// back from SumUp
+(async function(){
+  const ref=(location.search.match(/[?&]paid=(EV-\d+)/)||[])[1];
+  await load();
+  if(!ref||!data) return;
+  let tries=0;
+  const check=async()=>{
+    const b=(data.mine||[]).find(x=>x.booking_ref===ref);
+    if(b&&b.payment_status!=='pending'){
+      $('paidBanner').innerHTML='<div class="ok"><b>Thank you &mdash; your payment has come through.</b> Your places are confirmed and a confirmation email is on its way.</div>'; return;
+    }
+    $('paidBanner').innerHTML='<div class="ok" style="background:#FFF9EC;border-color:#F1DDAA;border-left-color:var(--gold);color:#7A5300"><b>Checking your payment&hellip;</b> This normally takes a few seconds. If you have paid, there is no need to pay again.</div>';
+    if(++tries<6){ setTimeout(async()=>{ try{ const d=await (await fetch(EP+'/event/open',{headers:H()})).json(); if(d.ok){data=d;draw();} }catch(e){} check(); },4000); }
+    else $('paidBanner').innerHTML='<div class="ok" style="background:#FFF9EC;border-color:#F1DDAA;border-left-color:var(--gold);color:#7A5300"><b>We have not seen the payment yet.</b> If you were charged, it will appear here shortly and we will email you. Please do not pay twice. Any problem, email <a href="mailto:membership@daletrust.uk">membership@daletrust.uk</a> quoting '+esc(ref)+'.</div>';
+  };
+  check();
+})();
+</script>
+</body>
+</html>

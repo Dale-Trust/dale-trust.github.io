@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exiles Day | Dale Trust admin</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--royal:#0057A7;--navy:#0E1F3D;--ink:#10203A;--body:#46536B;--wash:#F2F5F9;--line:#DCE3EC;--green:#1E8E5A;--gold:#E8B84B;--red:#C0392B}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Montserrat',system-ui,sans-serif;background:var(--wash);color:var(--body);font-size:14.5px}
+  h1,h2{font-family:'Oswald';text-transform:uppercase;color:var(--ink)}
+  .back{background:#0A1730;padding:8px 20px;font-size:13px}.back a{color:#8FC1FF;text-decoration:none;font-weight:600}
+  .top{background:var(--navy);color:#fff;padding:18px 22px}.top h1{font-size:21px;color:#fff}.top small{color:#8FC1FF;font-size:12.5px;display:block;margin-top:2px}
+  .wrap{max-width:1100px;margin:0 auto;padding:18px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;overflow-x:auto}
+  .panel h2{font-size:16px;border-left:4px solid var(--royal);padding-left:10px;margin-bottom:12px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat{background:var(--wash);border-radius:10px;padding:12px 14px}.stat b{font-family:'Oswald';font-size:26px;color:var(--ink);display:block;line-height:1.1}
+  .stat span{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#7A8AA5}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;text-align:left;color:#7A8AA5;padding:6px 8px;border-bottom:2px solid var(--line)}
+  td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .st{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:100px}
+  .st.paid,.st.cash,.st.transfer,.st.free{background:#EAF7F0;color:#14653F}.st.pending{background:#FFF3E4;color:#8A4B00}.st.cancelled{background:#EEE;color:#777}
+  button{background:var(--royal);color:#fff;border:0;border-radius:9px;padding:9px 16px;font:600 12.5px 'Oswald';text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+  button.ghost{background:#fff;color:var(--body);border:1.5px solid var(--line)}button.sm{padding:4px 10px;font-size:11px;margin:2px 2px 0 0}button.red{background:var(--red)}
+  select{padding:8px 10px;border:1.5px solid var(--line);border-radius:9px;font:inherit}
+</style>
+</head>
+<body>
+<div class="back"><a href="admin.html">&larr; Admin</a></div>
+<div class="top"><h1>Exiles Day</h1><small>Bookings, payments and the list for the day</small></div>
+<div class="wrap">
+  <div class="panel" id="evpanel">Loading&hellip;</div>
+  <div class="panel" id="listpanel" style="display:none">
+    <h2>Bookings</h2>
+    <div style="margin-bottom:12px"><button class="ghost" onclick="csv()">Download list (CSV)</button> <button class="ghost" onclick="load()">Refresh</button></div>
+    <table><thead><tr><th>Ref</th><th>Booked by</th><th>Who is coming</th><th>Total</th><th>Status</th><th>Dietary / access</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+</div>
+<script>
+const EP='https://join.daletrust.uk';
+const $=id=>document.getElementById(id);
+let session=null; try{session=localStorage.getItem('dt_session');}catch(e){}
+if(!session) location.href='admin.html';
+const H=()=>({'Content-Type':'application/json','Authorization':'Bearer '+session});
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const money=n=>'£'+Number(n||0).toFixed(2);
+let D=null, evId=null;
+
+async function load(id){
+  const r=await fetch(EP+'/events/admin'+((id||evId)?('?event_id='+(id||evId)):''),{headers:H()});
+  if(r.status===401){location.href='admin.html';return;}
+  D=await r.json();
+  if(!D.ok){$('evpanel').textContent=D.error||'Could not load.';return;}
+  evId=D.event_id; draw();
+}
+function draw(){
+  const ev=D.events.find(e=>e.id===evId);
+  if(!ev){$('evpanel').textContent='No events yet.';return;}
+  const live=ev.status==='open';
+  $('evpanel').innerHTML='<h2>'+esc(ev.title)+'</h2>'+
+    (D.events.length>1?'<p style="margin-bottom:10px"><select onchange="load(this.value)">'+D.events.map(e=>'<option value="'+e.id+'"'+(e.id===evId?' selected':'')+'>'+esc(e.title)+'</option>').join('')+'</select></p>':'')+
+    '<p style="margin-bottom:12px">'+new Date(ev.event_date+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</p>'+
+    '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:'+(live?'#EAF7F0':'#FFF9EC')+';border:1.5px solid '+(live?'#BFE5D0':'#F1DDAA')+';border-radius:12px;padding:14px 16px;margin-bottom:14px">'+
+      '<div style="flex:1;min-width:220px"><b style="font-family:Oswald;text-transform:uppercase;font-size:17px;color:'+(live?'#14653F':'#8A4B00')+'">'+(live?'● Live: Exile members can book now':ev.status==='closed'?'● Closed: booking has been switched off':ev.status==='cancelled'?'● Cancelled':'● Not live: nobody can see it yet')+'</b>'+
+      '<div style="font-size:13px;margin-top:3px">'+(live?'It shows on the members page for anyone with a current Exile membership. Nobody else can see it.':'It is hidden from everyone until you make it live. You can take it offline again at any time; bookings already made are kept.')+'</div></div>'+
+      (live?'<button class="ghost" onclick="setStatus(\'closed\')">Take offline</button>':'<button style="background:var(--green);padding:12px 24px;font-size:14px" onclick="setStatus(\'open\')">Make live</button>')+
+    '</div>'+
+    '<div class="stats">'+
+      '<div class="stat"><b>'+ev.places+'</b><span>Places in total</span><div style="margin-top:8px;display:flex;gap:6px"><input id="newPlaces" type="number" min="0" max="1000" value="'+ev.places+'" style="width:70px;padding:5px 8px;border:1.5px solid var(--line);border-radius:8px"><button class="sm" onclick="setPlaces()">Change</button></div></div>'+
+      '<div class="stat"><b>'+ev.paid_places+'</b><span>Paid and confirmed</span></div>'+
+      '<div class="stat"><b>'+ev.holding+'</b><span>Held, waiting to pay</span></div>'+
+      '<div class="stat"><b>'+ev.remaining+'</b><span>Still available</span></div>'+
+      '<div class="stat"><b>'+money(ev.income)+'</b><span>Income so far</span></div></div>';
+  $('listpanel').style.display='block';
+  $('rows').innerHTML=D.bookings.map(b=>{
+    const people=b.attendees.map(a=>esc(a.name)+' <span style="color:#7A8AA5">('+esc(a.label)+')</span>').join('<br>');
+    const live=b.payment_status==='pending';
+    return '<tr><td><b>'+esc(b.booking_ref)+'</b><br><span style="color:#7A8AA5;font-size:12px">'+esc((b.created_at||'').slice(0,16))+'</span></td>'+
+      '<td>'+esc(b.name)+'<br><span style="font-size:12px">'+esc(b.email)+'<br>'+esc(b.mobile||'')+'</span></td>'+
+      '<td>'+people+'</td><td>'+money(b.amount)+'</td>'+
+      '<td><span class="st '+esc(b.payment_status)+'">'+esc(b.payment_status)+'</span>'+(live&&!b.holding?'<br><span style="font-size:11.5px;color:#7A8AA5">hold ended</span>':'')+'</td>'+
+      '<td>'+esc(b.dietary||'')+'</td>'+
+      '<td>'+(live?'<button class="sm" onclick="act(\''+b.booking_ref+'\',\'cash\')">Paid: cash</button><button class="sm" onclick="act(\''+b.booking_ref+'\',\'transfer\')">Paid: transfer</button>':'')+
+        (b.payment_status!=='cancelled'?'<button class="sm red" onclick="act(\''+b.booking_ref+'\',\'cancel\')">Cancel</button>':'')+'</td></tr>';
+  }).join('')||'<tr><td colspan="7" style="color:#7A8AA5">No bookings yet.</td></tr>';
+}
+async function setPlaces(){
+  const ev=D.events.find(e=>e.id===evId), n=parseInt($('newPlaces').value,10);
+  if(!(n>=0)){alert('Please enter a number of places.');return;}
+  if(n===ev.places) return;
+  if(!confirm('Change the total from '+ev.places+' to '+n+' places? '+(n>ev.places?'The extra '+(n-ev.places)+' will be available to book straight away.':'Members will see '+n+' as the total.'))) return;
+  const d=await (await fetch(EP+'/events/save',{method:'POST',headers:H(),body:JSON.stringify({id:evId,places:n})})).json();
+  if(!d.ok){alert(d.error||'Could not change that'); load(); return;}
+  load();
+}
+async function setStatus(s){
+  if(!confirm(s==='open'?'Make Exiles Day live now? Every current Exile member will be able to see it and book.':'Take Exiles Day offline? It disappears for members and nobody new can book. Bookings already made are kept.')) return;
+  const d=await (await fetch(EP+'/events/save',{method:'POST',headers:H(),body:JSON.stringify({id:evId,status:s})})).json();
+  if(!d.ok) alert(d.error||'Could not change that'); load();
+}
+async function act(ref,action){
+  const b=D.bookings.find(x=>x.booking_ref===ref);
+  const msg={cash:'Mark '+ref+' as paid in cash? Any online payment link will be closed.',transfer:'Mark '+ref+' as paid by bank transfer? Any online payment link will be closed.',
+    cancel:'Cancel '+ref+' ('+(b?b.name:'')+')?'+(b&&b.payment_status==='paid'?' THIS BOOKING HAS BEEN PAID BY CARD. You will need to refund it in SumUp yourself.':'')}[action];
+  if(!confirm(msg)) return;
+  const d=await (await fetch(EP+'/events/booking',{method:'POST',headers:H(),body:JSON.stringify({booking_ref:ref,action})})).json();
+  if(!d.ok){alert(d.error||'Could not do that');return;}
+  if(d.refund_needed) alert('Cancelled. This was paid by card, so please refund it in SumUp.');
+  load();
+}
+function csv(){
+  const rows=[['Ref','Status','Booked by','Email','Mobile','Member no','Person','Price type','Price','Booking total','Dietary / access']];
+  D.bookings.filter(b=>b.payment_status!=='cancelled').forEach(b=>b.attendees.forEach(a=>rows.push([b.booking_ref,b.payment_status,b.name,b.email,b.mobile||'',b.member_no||'',a.name,a.label,a.price,b.amount,b.dietary||''])));
+  const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+t],{type:'text/csv'})); a.download='exiles-day-list.csv'; a.click();
+}
+load();
+</script>
+</body>
+</html>

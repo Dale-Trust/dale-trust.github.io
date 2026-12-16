@@ -197,6 +197,7 @@
     <div id="checkPanel"></div>
     <div id="agmPanel"></div>
     <div id="votePanel"></div>
+    <div id="exilesPanel"></div>
 
     <a class="coach" href="travel.html">
       <div class="in">
@@ -448,6 +449,28 @@ async function enterArea(){
   if(!data.ok){signOut();return;}
   render();
   show('area');
+  loadExilesDay();
+}
+
+// Exiles Day: shown only to people the Trust says may book it (the server decides, not this page)
+async function loadExilesDay(){
+  const box=$('exilesPanel'); if(!box) return;
+  box.innerHTML='';
+  try{
+    const d=await (await fetch(EP+'/event/open',{headers:H()})).json();
+    if(!d.ok||!d.events||!d.events.length) return;
+    const ev=d.events[0];
+    const mine=(d.mine||[]).filter(b=>b.event_id===ev.id&&b.payment_status!=='pending');
+    const waiting=(d.mine||[]).some(b=>b.event_id===ev.id&&b.payment_status==='pending');
+    const day=new Date(String(ev.event_date).slice(0,10)+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    const status=mine.length?'You are booked in ('+mine.reduce((n,b)=>n+b.places,0)+' place'+(mine.reduce((n,b)=>n+b.places,0)===1?'':'s')+').':
+      waiting?'You have a booking waiting for payment.':
+      ev.window==='not_yet'?'Booking opens soon.':ev.window==='closed'?'Booking has closed.':
+      ev.remaining===0?'Fully booked.':ev.remaining+' of '+ev.places+' places left.';
+    box.innerHTML='<a class="coach" href="exiles-day.html"><div class="in"><div class="kick">Exile members</div>'+
+      '<h2>'+esc(ev.title)+'</h2><p>'+esc(day)+(ev.venue?' &middot; '+esc(ev.venue):'')+'. '+esc(status)+'</p>'+
+      '<span class="go">'+(mine.length||waiting?'See my booking':'Book your places')+' &rarr;</span></div></a>';
+  }catch(e){}
 }
 
 function person(){ return data.people[who]; }
