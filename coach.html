@@ -499,7 +499,11 @@ function openTrip(id){
 
 const PAID=['paid','cash','sumup','transfer','half'];
 
-function coachCap(){ const n=Math.max(1,(current&&current.coaches)||1); return Math.ceil(((current&&current.seats)||0)/n); }
+function coachCap(c){
+  // Each coach can have its own size (coach_seats, e.g. [59,54,54]); otherwise split the total evenly.
+  try{ const a=JSON.parse((current&&current.coach_seats)||'null'); if(Array.isArray(a)&&c>=1&&a[c-1]>0) return a[c-1]; }catch(e){}
+  const n=Math.max(1,(current&&current.coaches)||1); return Math.ceil(((current&&current.seats)||0)/n);
+}
 
 async function setCoach(id,n){
   const d=await (await fetch(EP+'/coach/booking',{method:'POST',headers:H(),body:JSON.stringify({id,coach_no:Number(n)})})).json();
@@ -524,8 +528,9 @@ function drawBookings(){
     ' · <b>'+(current.seats-seats)+'</b> seats left</div>'+
     (function(){
       const n=(current&&current.coaches)||1; if(n<2) return '';
-      const cap=coachCap(); let out='<div class="tot" style="margin-top:6px">';
+      let out='<div class="tot" style="margin-top:6px">';
       for(let c=1;c<=n;c++){
+        const cap=coachCap(c);
         const s=live.filter(b=>b.coach_no===c).reduce((a,b)=>a+b.seats,0);
         out+=(c>1?' · ':'')+'<b>Coach '+c+':</b> <span style="'+(s>cap?'color:#C0392B;font-weight:700':'')+'">'+s+'/'+cap+'</span>';
       }
