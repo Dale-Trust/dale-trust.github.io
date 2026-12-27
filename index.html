@@ -230,6 +230,28 @@
   .ex-row b{font-family:'Oswald';font-weight:600;font-size:15px;text-transform:uppercase;display:block;color:#fff;letter-spacing:.04em}
   .ex-row span.d{font-size:13.5px}
 
+  /* Jack Northover tribute banner. Remove this block and the .jk section in the page when it is no longer needed. */
+  .jk{background:#0B0F17;color:#fff;border-bottom:3px solid var(--royal);padding:0}
+  .jk-in{display:flex;align-items:center;gap:22px;padding-top:16px;padding-bottom:16px}
+  .jk-pic{width:96px;height:96px;border-radius:12px;object-fit:cover;flex:none;filter:grayscale(1);border:2px solid rgba(255,255,255,.18);background:#222}
+  .jk-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .jk-kick{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8FC1FF}
+  .jk-txt b{font-family:'Oswald',sans-serif;font-size:26px;line-height:1.1;text-transform:uppercase;font-weight:600}
+  .jk-txt b a{color:#fff;text-decoration:none}
+  .jk-txt span.jk-sub{font-size:15px;color:#C7D6EC}
+  .jk-btns{display:flex;gap:10px;flex-wrap:wrap;flex:none}
+  .jk-btn{display:inline-block;background:var(--royal);color:#fff;text-decoration:none;font:600 14px 'Oswald',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:12px 20px;border-radius:9px;border:2px solid var(--royal)}
+  .jk-btn:hover{background:var(--royal-bright);border-color:var(--royal-bright)}
+  .jk-btn.ghost{background:transparent;border-color:rgba(255,255,255,.5)}
+  .jk-btn.ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+  @media(max-width:760px){
+    .jk-in{flex-wrap:wrap;gap:14px}
+    .jk-pic{width:72px;height:72px}
+    .jk-txt b{font-size:21px}
+    .jk-txt span.jk-sub{font-size:14px}
+    .jk-btns{width:100%}
+    .jk-btn{flex:1;text-align:center;padding:12px 10px}
+  }
   /* Build banner */
   .build-banner{background:var(--royal);color:#fff;text-align:center;padding:10px 16px;font-size:14px;font-weight:500}
   .build-banner a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:2px}
@@ -596,6 +618,22 @@
     <a class="btn btn-royal" style="margin-left:18px;padding:11px 24px" href="join.html"><span>Join</span></a>
   </div>
 </header>
+
+<!-- Jack Northover tribute: remove this whole section (and the .jk styles) when it is no longer needed -->
+<section class="jk" aria-label="In memory of Jack Northover">
+  <div class="wrap jk-in">
+    <img class="jk-pic" src="img/jack-northover-thumb.jpg" alt="Jack Northover" onerror="this.style.display='none'">
+    <div class="jk-txt">
+      <span class="jk-kick">1952 &ndash; 2026</span>
+      <b><a href="in-memory-of-jack.html">Remembering Jack Northover</a></b>
+      <span class="jk-sub">Our kit man for 26 years. Leave a message for his family, or send us your photos of Jack.</span>
+    </div>
+    <div class="jk-btns">
+      <a class="jk-btn" href="jack-message.html">Leave a message</a>
+      <a class="jk-btn ghost" href="jack-photos.html">Send a photo</a>
+    </div>
+  </div>
+</section>
 
 <div class="topband">
   <div class="wrap tb-grid">
