@@ -179,6 +179,7 @@ function show(){
   if(me.can_articles || me.can_send) tile('notice.html','Email members','For things members should know that do not belong on the website');
   if(me.can_articles) checkQueue();
   if(me.can_surveys) tile('surveys.html','Surveys &amp; voting','Player of the Month, consultations and results');
+  if(me.can_posts) tile('tributes-admin.html','Messages for Jack','Approve supporters\u2019 messages for the In memory of Jack page, and print the book');
   if(me.can_social||me.can_articles) tile('graphics.html','Graphics maker','Trust-branded images for Facebook, Instagram and X');
   if(me.can_articles) tile('tools/post-import.html','Import old posts','Republish the WordPress archive onto the new site');
   if(me.can_board) tile('board.html','Board figures','Membership at a glance \u2014 live, no personal data');
