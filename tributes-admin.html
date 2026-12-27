@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messages for Jack | Dale Trust admin</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--royal:#0057A7;--bright:#1173D4;--navy:#0E1F3D;--ink:#10203A;--body:#46536B;--wash:#F2F5F9;--line:#DCE3EC;--green:#1E8E5A;--gold:#E8B84B;--red:#C0392B}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Montserrat',system-ui,sans-serif;background:var(--wash);color:var(--body);font-size:14.5px}
+  h1,h2{font-family:'Oswald';text-transform:uppercase;color:var(--ink)}
+  .back{background:#0A1730;padding:8px 20px;font-size:13px}
+  .back a{color:#8FC1FF;text-decoration:none;font-weight:600}
+  .top{background:var(--navy);color:#fff;padding:18px 22px}
+  .top h1{font-size:21px}.top small{color:#8FC1FF;font-size:12.5px;display:block;margin-top:2px}
+  .wrap{max-width:900px;margin:0 auto;padding:18px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+  .panel h2{font-size:16px;border-left:4px solid var(--royal);padding-left:10px;margin-bottom:12px}
+  label{display:block;font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink);margin:10px 0 4px}
+  input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;font:inherit;color:var(--ink);background:#fff}
+  textarea{min-height:70px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  @media(max-width:640px){.g2,.g3{grid-template-columns:1fr}}
+  button{background:var(--royal);color:#fff;border:0;border-radius:9px;padding:11px 20px;font:600 13px 'Oswald';text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+  button.green{background:var(--green)}button.ghost{background:#fff;color:var(--body);border:1.5px solid var(--line)}
+  button.sm{padding:6px 12px;font-size:11.5px}
+  .row{display:flex;gap:12px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--line)}
+  .row b{color:var(--ink)}.row small{color:#7A8AA5;display:block;font-size:12.5px}
+  .grow{flex:1;min-width:0}
+  .pill{font-size:10.5px;font-weight:700;text-transform:uppercase;padding:3px 9px;border-radius:100px;color:#fff}
+  .draft{background:#8C9299}.open{background:var(--green)}.closed{background:#5B6472}
+  .qbox{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:12px 14px;margin-bottom:10px}
+  .bar{background:var(--wash);border-radius:6px;height:26px;position:relative;overflow:hidden;margin-top:4px}
+  .bar i{display:block;height:100%;background:var(--royal)}
+  .bar span{position:absolute;left:10px;top:3px;font-size:13px;font-weight:600;color:var(--ink)}
+  .msg{font-size:13.5px;font-weight:600;margin-top:10px}
+  #editor,#results{display:none}
+  .top h1{color:#fff}
+  .pill.pending{background:#C98A00}.pill.approved{background:var(--green)}.pill.rejected{background:#B03A2E}.pill.book{background:#5B6472}
+  .m{border:1px solid var(--line);border-left:4px solid var(--royal);border-radius:0 10px 10px 0;padding:12px 14px;margin-bottom:12px;background:#fff}
+  .m p{white-space:pre-wrap;color:var(--ink);margin:8px 0}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tabs button.on{background:var(--navy)}
+</style><body>
+<div class="back"><a href="admin.html">&larr; Back to admin</a></div>
+<div class="top"><h1>Messages for Jack</h1><small>Approve what appears on the In memory of Jack page. Everything is also emailed to the photos address for the book.</small></div>
+<div class="wrap">
+  <div class="panel">
+    <h2>Public page</h2>
+    <p id="pubState" style="margin-bottom:10px">Loading&hellip;</p>
+    <button id="pubBtn" class="ghost" onclick="togglePublic()">&hellip;</button>
+    <p style="font-size:12.5px;color:#7A8AA5;margin-top:8px">While this is off, the In memory of Jack page shows no messages, even approved ones. Switch it on only when the club and Jack&rsquo;s family are happy.</p>
+    <p class="msg" id="pubMsg"></p>
+  </div>
+  <div class="panel">
+    <h2>Messages</h2>
+    <p style="font-size:13.5px;margin-bottom:10px">Every message goes in the book, whether or not it is shown online. <button class="sm" onclick="printBook()">Print the book</button> lays them all out, oldest first, ready to print or save as a PDF. It leaves out any you have rejected.</p>
+    <div class="tabs" id="tabs"></div>
+    <div id="list">Loading&hellip;</div>
+  </div>
+</div>
+<script>
+const EP='https://join.daletrust.uk';
+const $=id=>document.getElementById(id);
+let session=null; try{session=localStorage.getItem('dt_session');}catch(e){}
+if(!session) location.href='admin.html';
+const H=()=>({'Content-Type':'application/json','Authorization':'Bearer '+session});
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+let all=[], isPublic=false, tab='pending';
+async function load(){
+  const d=await (await fetch(EP+'/tributes/admin',{headers:H()})).json();
+  if(!d.ok){ $('list').textContent=d.error+' (you need the Posts permission)'; $('pubState').textContent=''; $('pubBtn').style.display='none'; return; }
+  all=d.messages; isPublic=d.public; render();
+}
+function groupOf(m){ return !m.publish_ok ? 'book' : m.status; }
+function render(){
+  $('pubState').innerHTML='The public page is <b>'+(isPublic?'ON':'OFF')+'</b>.';
+  $('pubBtn').textContent=isPublic?'Switch the public page off':'Switch the public page on';
+  const groups=[['pending','To review'],['approved','Approved'],['rejected','Rejected'],['book','Book only']];
+  $('tabs').innerHTML=groups.map(g=>'<button class="sm ghost'+(tab===g[0]?' on':'')+'" style="'+(tab===g[0]?'background:#0E1F3D;color:#fff;border-color:#0E1F3D':'')+'" onclick="tab=\''+g[0]+'\';render()">'+g[1]+' ('+all.filter(m=>groupOf(m)===g[0]).length+')</button>').join('');
+  const rows=all.filter(m=>groupOf(m)===tab);
+  $('list').innerHTML=rows.length? rows.map(m=>'<div class="m"><span class="pill '+groupOf(m)+'">'+groupOf(m)+'</span> '+
+    '<b style="color:#10203A">'+esc(m.name)+'</b> <small style="color:#7A8AA5">'+esc(m.created_at)+(m.email?' · '+esc(m.email):'')+'</small>'+
+    '<p>'+esc(m.message)+'</p>'+
+    (m.publish_ok ? ((m.status!=='approved'?'<button class="sm green" onclick="review('+m.id+',\'approved\')">Approve</button> ':'')+
+                     (m.status!=='rejected'?'<button class="sm ghost" onclick="review('+m.id+',\'rejected\')">Reject</button> ':'')+
+                     (m.status!=='pending'?'<button class="sm ghost" onclick="review('+m.id+',\'pending\')">Back to review</button>':''))
+                  : '<small style="color:#7A8AA5">They did not agree to this being shown online.</small>')+
+    '</div>').join('') : '<p style="color:#7A8AA5">Nothing here.</p>';
+}
+function printBook(){
+  const rows=all.filter(m=>m.status!=='rejected').slice().sort((x,y)=>x.id-y.id);
+  if(!rows.length){ alert('No messages yet.'); return; }
+  const w=window.open('','_blank');
+  if(!w){ alert('Your browser blocked the new window. Please allow pop-ups for this page and try again.'); return; }
+  w.document.write('<!DOCTYPE html><html lang="en-GB"><head><meta charset="UTF-8"><title>Messages for Jack Northover</title>'+
+    '<style>body{font-family:Georgia,serif;max-width:640px;margin:30px auto;padding:0 20px;color:#111;line-height:1.55}'+
+    'h1{text-align:center;font-size:26px;margin-bottom:4px}p.sub{text-align:center;color:#555;margin-top:0;margin-bottom:34px}'+
+    '.m{break-inside:avoid;page-break-inside:avoid;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid #ccc}'+
+    '.m p{white-space:pre-wrap;margin:0 0 8px;font-size:16px}.by{font-style:italic;color:#333}</style></head><body>'+
+    '<h1>Jack Northover</h1><p class="sub">1952 \u2013 2026 &middot; Messages from supporters, collected by the Dale Supporters Trust</p>'+
+    rows.map(m=>'<div class="m"><p>'+esc(m.message)+'</p><div class="by">\u2014 '+esc(m.name)+'</div></div>').join('')+
+    '</body></html>');
+  w.document.close(); w.focus(); setTimeout(()=>w.print(),400);
+}
+async function review(id,status){
+  const d=await (await fetch(EP+'/tributes/review',{method:'POST',headers:H(),body:JSON.stringify({id,status})})).json();
+  if(!d.ok){ alert(d.error); return; }
+  load();
+}
+async function togglePublic(){
+  const on=!isPublic;
+  if(on && !confirm('Switch the public page ON? Approved messages will be visible to everyone. Only do this when the club and Jack\u2019s family are happy.')) return;
+  const d=await (await fetch(EP+'/tributes/public',{method:'POST',headers:H(),body:JSON.stringify({on})})).json();
+  $('pubMsg').textContent=d.ok?'Saved.':d.error; load();
+}
+load();
+</script>
+</body>
+</html>
