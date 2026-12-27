@@ -213,7 +213,8 @@ function render(){
     : (survey.members_only
         ? '<div class="who"><b>This one is for Trust members.</b> <a href="members.html">Sign in</a> to take part.</div>'
         : '<div class="who">You can vote as a supporter &mdash; just fill it in below. '+
-          (survey.optin_label ? 'Trust members who want to <b>'+esc(survey.optin_label.replace(/^I would like to /i,'').replace(/^I'd like to /i,''))+'</b> need to sign in first.' : 'Trust members can sign in first to have their vote verified.')+
+          (survey.kind==='potm' ? 'Trust members who vote for the winning player are automatically in the draw to present the trophy. You can sign in first to have your vote verified.'
+            : survey.optin_label ? 'Trust members who want to <b>'+esc(survey.optin_label.replace(/^I would like to /i,'').replace(/^I'd like to /i,''))+'</b> need to sign in first.' : 'Trust members can sign in first to have their vote verified.')+
           '</div>');
 
   survey.questions.forEach(q=>{
@@ -234,6 +235,15 @@ function render(){
       '<label class="f">Your email</label><input type="email" id="vEmail">'+
       '<p style="font-size:13px;color:#7A8AA5;margin-top:6px">Only used to make sure everyone answers once. We won&rsquo;t add you to any mailing list.</p></div>';
   }
+  // Player of the Month: no tick box. Every member who votes for the winner is in the draw, so just explain how it works.
+  if(survey.kind==='potm' && survey.optin_label){
+    html += '<div class="q" style="background:#E8F1FC;border-left:4px solid var(--royal);border-radius:0 10px 10px 0">'+
+      '<b style="color:var(--ink);font-size:16px">Present the trophy</b>'+
+      '<p style="font-size:13.5px;color:#46536B;margin-top:4px">'+
+      (survey.optin_note ? esc(survey.optin_note) : 'Every Trust member who votes for the winning player is automatically in the draw to present the award.')+'</p>'+
+      (member ? '' : '<p style="font-size:13px;color:#7A8AA5;margin-top:8px">Not a member? <a href="join.html" style="color:#0057A7;font-weight:600">Join for &pound;7.50</a> and your vote enters you in the draw.</p>')+
+      '</div>';
+  } else
   // an opt-in question, if this survey has one
   if(survey.optin_label){
     html += member

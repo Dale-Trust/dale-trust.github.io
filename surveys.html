@@ -192,7 +192,7 @@ async function editSurvey(id){
   const d=await (await fetch(EP+'/survey/admin?id='+id,{headers:H()})).json();
   if(!d.ok){alert(d.error);return;}
   const s=d.survey; editing=s.id; window._kind=s.kind;
-  window._optin=s.optin_label||null;
+  window._optin=s.optin_label||null; window._kind=s.kind;
   loadDraw();
   $('eTitle').textContent=s.title;
   $('s_title').value=s.title; $('s_intro').value=s.intro||'';
@@ -232,9 +232,9 @@ function addQuestion(){qs.push({question:'',kind:'single',options:['',''],requir
 
 async function loadDraw(){
   const p=$('drawPanel');
-  if(!editing || !window._optin){ p.style.display='none'; return; }
+  if(!editing || !(window._optin || window._kind==='potm')){ p.style.display='none'; return; }
   p.style.display='block';
-  $('drawWho').textContent='Everyone who ticked: \u201c'+window._optin+'\u201d';
+  $('drawWho').textContent = window._kind==='potm' ? 'Every member who voted for the winning player' : 'Everyone who ticked: \u201c'+window._optin+'\u201d';
   try{
     const d=await (await fetch(EP+'/survey/draw?survey_id='+editing,{headers:H()})).json();
     if(!d.ok){ $('drawCount').textContent=d.error; return; }
